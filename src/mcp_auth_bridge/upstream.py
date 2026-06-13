@@ -1,22 +1,13 @@
-from fastmcp.server.providers.proxy import ProxyClient
+import json
+import os
+from pathlib import Path
 
-def build_stdio_upstream_client() -> ProxyClient:
-    """Bridge stdio server."""
-    from fastmcp.client.transports import StdioTransport
-    
-    transport = StdioTransport(
-        command="",
-        args=[""],
-        env={},
-    )
-    return ProxyClient(transport)
 
-def build_header_upstream_client() -> ProxyClient:
-    """Bridge header-auth server."""
-    from fastmcp.client.transports import StreamableHttpTransport
-    
-    transport = StreamableHttpTransport(
-        url="",
-        headers={"": ""},
-    )
-    return ProxyClient(transport)
+DEFAULT_MCP_CONFIG = ".mcp.json"
+
+
+def load_upstream_config(path: str | None = None) -> dict:
+    """Load the upstream MCP server definition from an mcp.json file."""
+    config_path = Path(path or os.environ.get("MCP_CONFIG", DEFAULT_MCP_CONFIG))
+    with config_path.open() as f:
+        return json.load(f)

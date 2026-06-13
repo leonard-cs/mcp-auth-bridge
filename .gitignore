@@ -9,6 +9,8 @@ venv/
 .env
 .env.*
 !.env.example
+.mcp.json
+!.mcp.json.example
 
 # IDE / OS
 .vscode/

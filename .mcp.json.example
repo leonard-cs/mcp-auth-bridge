@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "alpaca": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["alpaca-mcp-server"],
+      "env": {
+        "ALPACA_API_KEY": "your-api-key-here",
+        "ALPACA_SECRET_KEY": "your-secret-key-here"
+      }
+    }
+  }
+}
